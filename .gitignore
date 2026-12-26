@@ -1,0 +1,14 @@
+# Kept on this computer only
+old relay version/
+firmware/old/
+video/
+*.wav
+*.kicad_prl
+*-backups/
+__pycache__/
+
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
