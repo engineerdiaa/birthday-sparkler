@@ -1,6 +1,6 @@
 # Birthday Sparkler 🎂🎇
 
-**Made by [@diaawastaken](https://www.instagram.com/diaawastaken/).** Free to build, change and share. If you use it or post about it, please credit and tag **@diaawastaken** ([license](#license)).
+**Made by [@diaawastaken](https://www.instagram.com/diaawastaken/).** Free to build, change and share. If you share the files, keep the credit ([license](#license)). If you build one, tag me, I'd love to see it!
 
 **Press the red button, and it lights the sparklers for you.** An ESP32 counts down from 10 on a small screen, a servo presses a lighter, and an electric arc lights the gas. At zero, the RGB lights, the Happy Birthday song and two hugging bears all start together.
 
