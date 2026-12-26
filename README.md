@@ -11,6 +11,9 @@
 > [!CAUTION]
 > **This project uses butane gas, high voltage and burning sparklers.** It can burn you or start a fire. It's for adults who are used to working with electronics. Read the [safety section](#safety) before you connect the arc module or the lighter.
 
+> [!TIP]
+> **You don't need any fire to build this.** Leave out the arc module, the lighter and the sparklers, and you still get the countdown, the lights, the song and the hugging bears. It's a safer and much easier build. See [the no-fire version](#the-no-fire-version).
+
 ---
 
 ## Table of contents
@@ -19,6 +22,7 @@
 - [Safety](#safety)
 - [How it works](#how-it-works)
 - [Parts list](#parts-list)
+- [The no-fire version](#the-no-fire-version)
 - [Wiring](#wiring)
 - [Put the code on the ESP32](#put-the-code-on-the-esp32)
 - [Build and test, step by step](#build-and-test-step-by-step)
@@ -108,6 +112,22 @@ A separate timer inside the ESP32 also lets go of the lighter after 12 s, whatev
 | 1 | 5 V supply, 3 to 5 A | A bench supply is ideal |
 | 1 | Disposable lighter | A normal soft-flame one |
 | — | Breadboard, wires, sparklers | Use **thick** wires for the arc module's power |
+
+---
+
+## The no-fire version
+
+Same button, countdown, lights, song and bears, with no gas, no high voltage and no flame.
+
+**Leave out:** the arc module, the IRLZ44N with its 220 Ω and 10 kΩ resistors, one 1N5819, the ARM switch, the servo, the 470 µF capacitor, the lighter and the sparklers. Leave pins **P26** and **P18** empty.
+
+**You still need:** the ESP32, the screen, the button, the three RGB LEDs with their nine 220 Ω resistors, and the buzzer with its 2N2222, 220 Ω resistor and diode.
+
+- **Power:** a normal USB cable is enough. Take the buzzer's 5 V from the ESP32's **5V** pin.
+- **Code:** use the same sketch or `.bin` files. In the sketch, set `ARC_ENABLED = false` so the arc pin always stays off. The READY screen then says "REHEARSAL - no arc".
+- The countdown picture still pauses for 1.5 s with 4 s left, where the arc would fire. That's normal.
+
+You can add the servo, arc and lighter later without changing the rest.
 
 ---
 
