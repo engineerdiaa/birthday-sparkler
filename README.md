@@ -44,6 +44,16 @@
 | [`kicad/`](kicad/) | The KiCad 10 source files |
 | [`tools/`](tools/) | Python scripts that draw the animations and preview the songs |
 
+### The three versions
+
+| Version | Song | Animation | Ready-to-flash file | In the sketch |
+| --- | --- | --- | --- | --- |
+| Birthday | Happy Birthday | Party hat, confetti, "Happy Birthday" | [`birthday.bin`](firmware/birthday.bin) | `#define VERSION 1` |
+| Christmas 1 | We Wish You a Merry Christmas | Santa hat, snow, "Happy Holidays" | [`we_wish_you.bin`](firmware/we_wish_you.bin) | `#define VERSION 2` |
+| Christmas 2 | Jingle Bells | Santa hat, snow, "Happy Holidays" | [`jingle_bells.bin`](firmware/jingle_bells.bin) | `#define VERSION 3` |
+
+All three use the same wiring and the same sketch. The Christmas versions also use red, green and warm white lights.
+
 ---
 
 ## Safety
