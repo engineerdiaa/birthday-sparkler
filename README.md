@@ -1,5 +1,7 @@
 # Birthday Sparkler 🎂🎇
 
+**Made by [@diaawastaken](https://www.instagram.com/diaawastaken/).** Free to build, change and share. If you use it or post about it, please credit and tag **@diaawastaken** ([license](#license)).
+
 **Press the red button, and it lights the sparklers for you.** An ESP32 counts down from 10 on a small screen, a servo presses a lighter, and an electric arc lights the gas. At zero, the RGB lights, the Happy Birthday song and two hugging bears all start together.
 
 <p align="center">
@@ -58,7 +60,9 @@ All three use the same wiring and the same sketch. The Christmas versions also u
 
 ## Safety
 
-- **Have an adult in charge, and a fire extinguisher or a bucket of water within reach.** Keep children, pets, hair, curtains and paper well away.
+- **Have an adult in charge, and a fire extinguisher within reach** that's marked safe for electrical fires (CO2 or dry powder). Keep children, pets, hair, curtains and paper well away.
+- **Never use water on this while it's powered.** Water and electricity can give you a shock. If something catches fire, turn the power off first if you can do it safely, then use the extinguisher. If it spreads, get out and call the fire service.
+- **Put used sparklers in a metal bucket of dry sand.** They stay very hot after they go out.
 - **Use it outdoors if you can,** or in a large, well-aired room with nothing flammable above or around it.
 - **Never leave it unattended** with a lighter or sparklers in place.
 - **The arc is thousands of volts.** Never touch the module, its thin output wires or the tips while the power is on. Turn the **power supply off** before you move anything.
