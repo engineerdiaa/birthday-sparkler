@@ -42,6 +42,7 @@
 | --- | --- |
 | [`birthday_sparkler/`](birthday_sparkler/) | The Arduino sketch and its animations. Keep all three files together |
 | [`new_year/`](new_year/) | The New Year's version: its own sketch and animation. Keep both files together |
+| [`troll/`](troll/) | The troll version: its own sketch and animation. Keep both files together |
 | [`firmware/`](firmware/) | Ready-to-flash `.bin` files. No Arduino IDE needed |
 | [`kicad/birthday-sparkler-schematic.pdf`](kicad/birthday-sparkler-schematic.pdf) | The full schematic |
 | [`kicad/`](kicad/) | The KiCad 10 source files |
@@ -55,6 +56,7 @@
 | Christmas 1 | We Wish You a Merry Christmas | Santa hat, snow, "Happy Holidays" | [`we_wish_you.bin`](firmware/we_wish_you.bin) | `#define VERSION 2` |
 | Christmas 2 | Jingle Bells | Santa hat, snow, "Happy Holidays" | [`jingle_bells.bin`](firmware/jingle_bells.bin) | `#define VERSION 3` |
 | New Year's (no fire) | Auld Lang Syne | Clock to midnight, fireworks, a 6-7 joke that turns 2026 into 2027, "Happy New Year" | [`new_year_50.bin`](firmware/new_year_50.bin) | Its own sketch: [`new_year.ino`](new_year/new_year.ino) |
+| Troll (no fire) | Entry of the Gladiators (the circus song) | Clock to midnight with bomb beeps, 3 s of silence, a dancing middle finger | [`troll.bin`](firmware/troll.bin) | Its own sketch: [`troll.ino`](troll/troll.ino) |
 
 The birthday and Christmas versions use the same wiring and the same sketch. The Christmas ones also use red, green and warm white lights.
 
@@ -65,6 +67,14 @@ The birthday and Christmas versions use the same wiring and the same sketch. The
 Press the button and the clock runs from 23:59:50 to 00:00:00. Fireworks go off and 2026 appears. Two hands play "6-7" with the 6 and a 7, throw the 6 away and slam the 7 in to make 2027. Then a sparkler writes "Happy New Year" in front of more fireworks, with flickering lights and Auld Lang Syne on the buzzer.
 
 It has no servo, arc or lighter. Wire only the parts in [the no-fire version](#the-no-fire-version), on the same pins. To start the clock closer to midnight, change `START_SECOND` at the top of the sketch. For another year, change `YEAR` in `tools/make_new_year_frames.py`, run it and upload the sketch again.
+
+### The troll version
+
+<p align="center"><img src="images/troll_preview.gif" width="400" alt="A clock reaches midnight, nothing happens for 3 seconds, then a cartoon hand gives the middle finger and dances"></p>
+
+It starts just like the New Year's version, but the beeps get faster and higher like a movie bomb. At 00:00:00 everything goes quiet for 3 seconds. Then the middle finger cranks up and dances to circus music.
+
+Same wiring as the New Year's version. To change the pause, edit `SILENCE_MS` at the top of the sketch.
 
 ---
 
@@ -220,7 +230,7 @@ Red to 5 V, brown to GND, orange to P18. Put the 470 µF capacitor across the se
 
 Good for a first try. The servo angles are fixed in these files, so you'll probably want Option 2 later.
 
-1. Download a file from [`firmware/`](firmware/): `birthday.bin`, `we_wish_you.bin`, `jingle_bells.bin` or `new_year_50.bin`.
+1. Download a file from [`firmware/`](firmware/): `birthday.bin`, `we_wish_you.bin`, `jingle_bells.bin`, `new_year_50.bin` or `troll.bin`.
 2. Open <https://espressif.github.io/esptool-js/> in Chrome or Edge.
 3. Under **Program**, set the baud rate to **115200**, click **Connect** and pick your board's port.
 4. Change the flash address from `0x1000` to **`0x0`**. The board won't start if you skip this.
@@ -231,7 +241,7 @@ Good for a first try. The servo angles are fixed in these files, so you'll proba
 
 1. In **Boards Manager**, install **esp32 by Espressif Systems**, version 3.x (made with 3.3.11).
 2. In **Library Manager**, install **Adafruit SSD1306** and accept the other libraries it asks for.
-3. Open `birthday_sparkler/birthday_sparkler.ino`, or `new_year/new_year.ino` for New Year's.
+3. Open `birthday_sparkler/birthday_sparkler.ino`, `new_year/new_year.ino` for New Year's, or `troll/troll.ino` for the troll version.
 4. Choose the board **ESP32 Dev Module** and your port, then press **Upload**.
 
 No port in the list? Your cable may be charge-only, or you need the USB driver for your board (usually CP210x or CH340).
@@ -318,7 +328,7 @@ Designed by **[@diaawastaken](https://www.instagram.com/diaawastaken/)** on Inst
 
 | Part | License | File |
 | --- | --- | --- |
-| Code ([`birthday_sparkler/`](birthday_sparkler/), [`new_year/`](new_year/), [`firmware/`](firmware/), [`tools/`](tools/)) | [MIT](https://opensource.org/license/mit) | [`LICENSE-FIRMWARE`](LICENSE-FIRMWARE) |
+| Code ([`birthday_sparkler/`](birthday_sparkler/), [`new_year/`](new_year/), [`troll/`](troll/), [`firmware/`](firmware/), [`tools/`](tools/)) | [MIT](https://opensource.org/license/mit) | [`LICENSE-FIRMWARE`](LICENSE-FIRMWARE) |
 | Hardware design ([`kicad/`](kicad/)) | [CERN-OHL-P v2](https://ohwr.org/cern_ohl_p_v2.txt) | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
 | Docs and images (this README, [`images/`](images/)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE-DOCS`](LICENSE-DOCS) |
 
