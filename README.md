@@ -41,20 +41,30 @@
 | File | What it is |
 | --- | --- |
 | [`birthday_sparkler/`](birthday_sparkler/) | The Arduino sketch and its animations. Keep all three files together |
+| [`new_year/`](new_year/) | The New Year's version: its own sketch and animation. Keep both files together |
 | [`firmware/`](firmware/) | Ready-to-flash `.bin` files. No Arduino IDE needed |
 | [`kicad/birthday-sparkler-schematic.pdf`](kicad/birthday-sparkler-schematic.pdf) | The full schematic |
 | [`kicad/`](kicad/) | The KiCad 10 source files |
 | [`tools/`](tools/) | Python scripts that draw the animations and preview the songs |
 
-### The three versions
+### The versions
 
 | Version | Song | Animation | Ready-to-flash file | In the sketch |
 | --- | --- | --- | --- | --- |
 | Birthday | Happy Birthday | Party hat, confetti, "Happy Birthday" | [`birthday.bin`](firmware/birthday.bin) | `#define VERSION 1` |
 | Christmas 1 | We Wish You a Merry Christmas | Santa hat, snow, "Happy Holidays" | [`we_wish_you.bin`](firmware/we_wish_you.bin) | `#define VERSION 2` |
 | Christmas 2 | Jingle Bells | Santa hat, snow, "Happy Holidays" | [`jingle_bells.bin`](firmware/jingle_bells.bin) | `#define VERSION 3` |
+| New Year's (no fire) | Auld Lang Syne | Clock to midnight, fireworks, 2027, "Happy New Year" | [`new_year_50.bin`](firmware/new_year_50.bin) | Its own sketch: [`new_year.ino`](new_year/new_year.ino) |
 
-All three use the same wiring and the same sketch. The Christmas versions also use red, green and warm white lights.
+The birthday and Christmas versions use the same wiring and the same sketch. The Christmas ones also use red, green and warm white lights.
+
+### The New Year's version
+
+<p align="center"><img src="images/new_year_preview.gif" width="400" alt="A clock reaches midnight, fireworks go off, 2027 fades in and out, and Happy New Year appears"></p>
+
+Press the button and the clock runs from 23:59:50 to 00:00:00. Then come the fireworks, 2027 and "Happy New Year", with flickering lights and Auld Lang Syne on the buzzer.
+
+It has no servo, arc or lighter. Wire only the parts in [the no-fire version](#the-no-fire-version), on the same pins. To start the clock closer to midnight, change `START_SECOND` at the top of the sketch. For another year, change `YEAR` in `tools/make_new_year_frames.py`, run it and upload the sketch again.
 
 ---
 
@@ -210,7 +220,7 @@ Red to 5 V, brown to GND, orange to P18. Put the 470 µF capacitor across the se
 
 Good for a first try. The servo angles are fixed in these files, so you'll probably want Option 2 later.
 
-1. Download a file from [`firmware/`](firmware/): `birthday.bin`, `we_wish_you.bin` or `jingle_bells.bin`.
+1. Download a file from [`firmware/`](firmware/): `birthday.bin`, `we_wish_you.bin`, `jingle_bells.bin` or `new_year_50.bin`.
 2. Open <https://espressif.github.io/esptool-js/> in Chrome or Edge.
 3. Under **Program**, set the baud rate to **115200**, click **Connect** and pick your board's port.
 4. Change the flash address from `0x1000` to **`0x0`**. The board won't start if you skip this.
@@ -221,7 +231,7 @@ Good for a first try. The servo angles are fixed in these files, so you'll proba
 
 1. In **Boards Manager**, install **esp32 by Espressif Systems**, version 3.x (made with 3.3.11).
 2. In **Library Manager**, install **Adafruit SSD1306** and accept the other libraries it asks for.
-3. Open `birthday_sparkler/birthday_sparkler.ino`.
+3. Open `birthday_sparkler/birthday_sparkler.ino`, or `new_year/new_year.ino` for New Year's.
 4. Choose the board **ESP32 Dev Module** and your port, then press **Upload**.
 
 No port in the list? Your cable may be charge-only, or you need the USB driver for your board (usually CP210x or CH340).
@@ -308,7 +318,7 @@ Designed by **[@diaawastaken](https://www.instagram.com/diaawastaken/)** on Inst
 
 | Part | License | File |
 | --- | --- | --- |
-| Code ([`birthday_sparkler/`](birthday_sparkler/), [`firmware/`](firmware/), [`tools/`](tools/)) | [MIT](https://opensource.org/license/mit) | [`LICENSE-FIRMWARE`](LICENSE-FIRMWARE) |
+| Code ([`birthday_sparkler/`](birthday_sparkler/), [`new_year/`](new_year/), [`firmware/`](firmware/), [`tools/`](tools/)) | [MIT](https://opensource.org/license/mit) | [`LICENSE-FIRMWARE`](LICENSE-FIRMWARE) |
 | Hardware design ([`kicad/`](kicad/)) | [CERN-OHL-P v2](https://ohwr.org/cern_ohl_p_v2.txt) | [`LICENSE-HARDWARE`](LICENSE-HARDWARE) |
 | Docs and images (this README, [`images/`](images/)) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [`LICENSE-DOCS`](LICENSE-DOCS) |
 
