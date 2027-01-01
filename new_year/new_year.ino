@@ -5,9 +5,10 @@
 
   Board: ESP32-S (38-pin, ESP32-D0WD-V3)
 
-  Press the button -> the clock runs from 23:59:50 to 00:00:00. Then fireworks,
-  2027 fades in and out, and a sparkler writes "Happy New Year". The LEDs flicker,
-  and the buzzer plays the fireworks, then Auld Lang Syne.
+  Press the button -> the clock runs from 23:59:50 to 00:00:00. Then fireworks and
+  2026... two hands play "6-7" with the 6 and a 7, throw the 6 away and slam the 7
+  in: 2027. A sparkler writes "Happy New Year" in front of more fireworks. The LEDs
+  flicker, and the buzzer plays along, then plays Auld Lang Syne.
 
   Same wiring as the birthday version, without the servo, lighter and arc.
   Press the button during the show to stop it.
@@ -25,6 +26,9 @@
 #define START_SECOND 50                // the clock starts at 23:59:50. Anything from 50 to 59
 #endif
 const int SONG_PLAYS = 2;              // the show ends after the song has played this many times
+// How fast the screen redraws itself. Faster = less flicker and splitting on camera.
+// 0x80 is the normal speed, 0xF0 the fastest. Still see bands moving? Try 0xE0, 0xD0, 0xC0...
+const uint8_t SCREEN_SPEED = 0xF0;
 const bool RGB_COMMON_ANODE  = false;  // true if the LEDs' longest leg goes to 3V3
 const bool BUZZER_IS_PASSIVE = true;   // false = active buzzer (one tone, rhythm only)
 static_assert(START_SECOND >= 50 && START_SECOND <= 59, "START_SECOND must be 50 to 59");
@@ -72,9 +76,21 @@ uint32_t countdownSound(uint32_t t) {         // a beep every second, higher for
   return t % 1000 < 100 ? (COUNTDOWN_MS - t <= 3000 ? 1500 : 1000) : 0;
 }
 
+const uint32_t SONG_AT_MS = SLAM_AT_MS + 350;     // right after the 7 lands
+
 uint32_t showSound(uint32_t t) {              // t = ms after midnight
   if (t < 700) return 2000;                                   // midnight!
-  if (t < SONG_AT_MS) {                                       // fireworks
+  if (t >= BOB_AT_MS && t < THROW_AT_MS) {                    // "six", "seven", "six", "seven"
+    uint32_t i = (t - BOB_AT_MS) / BOB_HALF_MS, p = (t - BOB_AT_MS) % BOB_HALF_MS;
+    return p < 190 ? (i % 2 ? 1050 : 700) + p * 2 : 0;        // each hand has its own "boing" as it goes up
+  }
+  if (t >= THROW_AT_MS + 150 && t < THROW_AT_MS + 600) return 2600 - (t - THROW_AT_MS - 150) * 4;   // the 6 flies off
+  if (t >= SLAM_AT_MS && t < SLAM_AT_MS + 200) {              // the 7 slams in
+    uint32_t x = (t / 12 + 1) * 2654435761u;
+    x ^= x >> 15;
+    return 200 + x % 500;
+  }
+  if (t < FIRE_SOUND_END_MS) {                                       // fireworks
     for (int i = sizeof(ROCKETS) / sizeof(ROCKETS[0]) - 1; i >= 0; i--) {
       uint32_t up = ROCKETS[i].launch, bang = ROCKETS[i].burst;
       if (t >= bang && t < bang + 280) {                      // bang, then crackle
@@ -87,6 +103,7 @@ uint32_t showSound(uint32_t t) {              // t = ms after midnight
     }
     return 0;
   }
+  if (t < SONG_AT_MS) return 0;
   t = (t - SONG_AT_MS) % songMs;                              // Auld Lang Syne
   for (int i = 0; i < NOTE_COUNT; i++) {
     uint32_t len = AULD_LANG_SYNE[i].quarters * QUARTER_BEAT_MS;
@@ -127,11 +144,31 @@ void ledHue(int led, int hue) {   // bright colour wheel, hue 0..767
 }
 
 // All three flash white with every firework. In between, each one flickers on its own.
+// While the hands play "6-7", LED 1 lights for the 6 and LED 3 for the 7.
+bool fireworkAt(uint32_t t) {
+  const int count = sizeof(FLASHES) / sizeof(FLASHES[0]);
+  const uint32_t end = SHOW_FRAME_COUNT * FRAME_MS;
+  if (t >= end) t = end - LOOP_MS + (t - end) % LOOP_MS;      // the picture repeats, so do the flashes
+  for (int i = 0; i < count; i++) if (t >= FLASHES[i] && t < FLASHES[i] + 120u) return true;
+  return false;
+}
+
 void ledsUpdate(uint32_t t) {
   static uint32_t next[3];
   static bool flashing = false;
-  bool flash = t < 120 || (t >= CLOCK_BURST_MS && t < CLOCK_BURST_MS + 120);
-  for (const Rocket &r : ROCKETS) if (t >= r.burst && t < r.burst + 120u) flash = true;
+  static int lastBob = -1;
+  if (t >= BOB_AT_MS && t < THROW_AT_MS) {
+    int bob = (t - BOB_AT_MS) / BOB_HALF_MS;
+    if (bob == lastBob) return;
+    lastBob = bob;
+    ledsOff();
+    if (bob % 2) rgb(2, 0, 60, 255);
+    else rgb(0, 255, 60, 0);
+    return;
+  }
+  lastBob = -1;
+  bool flash = t < 120 || (t >= CLOCK_BURST_MS && t < CLOCK_BURST_MS + 120)
+            || (t >= SLAM_AT_MS && t < SLAM_AT_MS + 200) || fireworkAt(t);
   if (flash) {
     if (!flashing) for (int i = 0; i < 3; i++) rgb(i, 255, 255, 255);
     flashing = true;
@@ -208,6 +245,10 @@ void setup() {
 
   Wire.begin(PIN_SDA, PIN_SCL);
   display.begin(SSD1306_SWITCHCAPVCC, 0x3C, true, false);
+  display.ssd1306_command(SSD1306_SETDISPLAYCLOCKDIV);
+  display.ssd1306_command(SCREEN_SPEED);
+  display.ssd1306_command(SSD1306_SETPRECHARGE);              // shorter pause per line, also faster
+  display.ssd1306_command(0x22);
   enter(READY, millis());
 
   esp_timer_handle_t timer;

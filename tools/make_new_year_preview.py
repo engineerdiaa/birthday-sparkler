@@ -25,11 +25,12 @@ def frames(name):
 
 
 CLOCK, SHOW = frames("CLOCK_FRAMES"), frames("SHOW_FRAMES")
-ROCKETS = [tuple(map(int, m)) for m in re.findall(r"\{(\d+), (\d+)\}", HDR[HDR.index("ROCKETS[]"):HDR.index("CLOCK_FRAMES")])]
+ROCKETS = [tuple(map(int, m)) for m in re.findall(r"\{(\d+), (\d+)\}", HDR[HDR.index("ROCKETS[]"):HDR.index("FLASHES")])]
 HZ = {n: int(v) for n, v in re.findall(r"\b(N_[A-G]\d) = (\d+)", INO)}
 Q = int(re.search(r"QUARTER_BEAT_MS = (\d+)", INO).group(1))
 SONG = [(HZ[n], int(q) * Q) for n, q in re.findall(r"\{(N_\w+), (\d+)\}", INO)]
-SONG_MS, SONG_AT = sum(n[1] for n in SONG), num("SONG_AT_MS")
+SONG_MS, SONG_AT = sum(n[1] for n in SONG), num("SLAM_AT_MS") + 350
+BOB, HALF, THROW, SLAM, FIRE_END = (num(n + "_MS") for n in ("BOB_AT", "BOB_HALF", "THROW_AT", "SLAM_AT", "FIRE_SOUND_END"))
 PLAYS = int(re.search(r"SONG_PLAYS = (\d+)", INO).group(1))
 COUNT, LOOP, FMS = num("SHOW_FRAME_COUNT"), num("SHOW_LOOP_START"), num("FRAME_MS")
 
@@ -38,13 +39,21 @@ def sound(t):                                      # same rules as the sketch
     if t < 10000: return (1500 if 10000 - t <= 3000 else 1000) if t % 1000 < 100 else 0
     t -= 10000
     if t < 700: return 2000
-    if t < SONG_AT:
+    if BOB <= t < THROW:
+        i, p = divmod(t - BOB, HALF)
+        return (1050 if i % 2 else 700) + p * 2 if p < 190 else 0
+    if THROW + 150 <= t < THROW + 600: return 2600 - (t - THROW - 150) * 4
+    if SLAM <= t < SLAM + 200:
+        x = (t // 12 + 1) * 2654435761 & 0xFFFFFFFF; x ^= x >> 15
+        return 200 + x % 500
+    if t < FIRE_END:
         for up, bang in reversed(ROCKETS):
             if bang <= t < bang + 280:
                 x = (t // 12 + 1) * 2654435761 & 0xFFFFFFFF; x ^= x >> 15
                 return 0 if (x >> 8) % 280 < t - bang else 200 + x % 900
             if up <= t < bang: return 1000 + 1800 * (t - up) // (bang - up)
         return 0
+    if t < SONG_AT: return 0
     t = (t - SONG_AT) % SONG_MS
     for hz, ms in SONG:
         if t < ms: return hz if t < ms - 25 else 0

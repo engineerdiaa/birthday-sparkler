@@ -54,15 +54,15 @@
 | Birthday | Happy Birthday | Party hat, confetti, "Happy Birthday" | [`birthday.bin`](firmware/birthday.bin) | `#define VERSION 1` |
 | Christmas 1 | We Wish You a Merry Christmas | Santa hat, snow, "Happy Holidays" | [`we_wish_you.bin`](firmware/we_wish_you.bin) | `#define VERSION 2` |
 | Christmas 2 | Jingle Bells | Santa hat, snow, "Happy Holidays" | [`jingle_bells.bin`](firmware/jingle_bells.bin) | `#define VERSION 3` |
-| New Year's (no fire) | Auld Lang Syne | Clock to midnight, fireworks, 2027, "Happy New Year" | [`new_year_50.bin`](firmware/new_year_50.bin) | Its own sketch: [`new_year.ino`](new_year/new_year.ino) |
+| New Year's (no fire) | Auld Lang Syne | Clock to midnight, fireworks, a 6-7 joke that turns 2026 into 2027, "Happy New Year" | [`new_year_50.bin`](firmware/new_year_50.bin) | Its own sketch: [`new_year.ino`](new_year/new_year.ino) |
 
 The birthday and Christmas versions use the same wiring and the same sketch. The Christmas ones also use red, green and warm white lights.
 
 ### The New Year's version
 
-<p align="center"><img src="images/new_year_preview.gif" width="400" alt="A clock reaches midnight, fireworks go off, 2027 fades in and out, and Happy New Year appears"></p>
+<p align="center"><img src="images/new_year_preview.gif" width="400" alt="A clock reaches midnight, fireworks go off, two hands swap the 6 of 2026 for a 7, and Happy New Year appears"></p>
 
-Press the button and the clock runs from 23:59:50 to 00:00:00. Then come the fireworks, 2027 and "Happy New Year", with flickering lights and Auld Lang Syne on the buzzer.
+Press the button and the clock runs from 23:59:50 to 00:00:00. Fireworks go off and 2026 appears. Two hands play "6-7" with the 6 and a 7, throw the 6 away and slam the 7 in to make 2027. Then a sparkler writes "Happy New Year" in front of more fireworks, with flickering lights and Auld Lang Syne on the buzzer.
 
 It has no servo, arc or lighter. Wire only the parts in [the no-fire version](#the-no-fire-version), on the same pins. To start the clock closer to midnight, change `START_SECOND` at the top of the sketch. For another year, change `YEAR` in `tools/make_new_year_frames.py`, run it and upload the sketch again.
 
