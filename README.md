@@ -45,6 +45,7 @@
 | [`troll/`](troll/) | The troll version: its own sketch and animation. Keep both files together |
 | [`firmware/`](firmware/) | Ready-to-flash `.bin` files. No Arduino IDE needed |
 | [`kicad/birthday-sparkler-schematic.pdf`](kicad/birthday-sparkler-schematic.pdf) | The full schematic |
+| [`kicad/no-fire/sparkler-no-fire-schematic.pdf`](kicad/no-fire/sparkler-no-fire-schematic.pdf) | The no-fire schematic, for the New Year's and troll versions |
 | [`kicad/`](kicad/) | The KiCad 10 source files |
 | [`tools/`](tools/) | Python scripts that draw the animations and preview the songs |
 
@@ -66,7 +67,7 @@ The birthday and Christmas versions use the same wiring and the same sketch. The
 
 Press the button and the clock runs from 23:59:50 to 00:00:00. Fireworks go off and 2026 appears. Two hands play "6-7" with the 6 and a 7, throw the 6 away and slam the 7 in to make 2027. Then a sparkler writes "Happy New Year" in front of more fireworks, with flickering lights and Auld Lang Syne on the buzzer.
 
-It has no servo, arc or lighter. Wire only the parts in [the no-fire version](#the-no-fire-version), on the same pins. To start the clock closer to midnight, change `START_SECOND` at the top of the sketch. For another year, change `YEAR` in `tools/make_new_year_frames.py`, run it and upload the sketch again.
+It has no servo, arc or lighter. Wire it like [the no-fire schematic](kicad/no-fire/sparkler-no-fire-schematic.pdf). If you already built the full one, nothing needs rewiring. To start the clock closer to midnight, change `START_SECOND` at the top of the sketch. For another year, change `YEAR` in `tools/make_new_year_frames.py`, run it and upload the sketch again.
 
 ### The troll version
 
@@ -74,7 +75,7 @@ It has no servo, arc or lighter. Wire only the parts in [the no-fire version](#t
 
 It starts just like the New Year's version, but the beeps get faster and higher like a movie bomb. At 00:00:00 everything goes quiet for 3 seconds. Then the middle finger cranks up and dances to circus music.
 
-Same wiring as the New Year's version. To change the pause, edit `SILENCE_MS` at the top of the sketch.
+Same wiring as the New Year's version: [the no-fire schematic](kicad/no-fire/sparkler-no-fire-schematic.pdf). To change the pause, edit `SILENCE_MS` at the top of the sketch.
 
 ---
 
@@ -163,9 +164,15 @@ Same button, countdown, lights, song and bears, with no gas, no high voltage and
 
 You can add the servo, arc and lighter later without changing the rest.
 
+<p align="center"><a href="kicad/no-fire/sparkler-no-fire-schematic.pdf"><img src="kicad/no-fire/sparkler-no-fire-schematic.png" width="900" alt="No-fire schematic: ESP32, screen, button, buzzer and three RGB LEDs"></a></p>
+
+This schematic fits every no-fire build, including the New Year's and troll versions. It's the full one without the fire parts, so the pins are the same. Three parts have new numbers: the buzzer's resistor is R10, its transistor is Q1 and its diode is D4.
+
 ---
 
 ## Wiring
+
+This is the full build. Not using fire? Use [the no-fire schematic](#the-no-fire-version) instead.
 
 <p align="center"><a href="kicad/birthday-sparkler-schematic.pdf"><img src="kicad/birthday-sparkler-schematic.png" width="900" alt="Full schematic"></a></p>
 
